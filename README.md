@@ -1,12 +1,12 @@
 # Review Desk｜评价审核工作台
 
-一个面向全栈求职的独立演示项目。模拟运营同事处理用户评价的过程，展示筛选、查看参与记录、提交审核和并发冲突处理。
+两位审核员同时打开一条评价。A 先通过，B 随后在旧页面点驳回。系统保留 A 的决定，提示 B 记录已被处理，并显示最新结果。
 
-**Next.js · TypeScript · FastAPI · PostgreSQL**
+**[看冲突提示](docs/conflict.png)** ｜ [演示录屏](docs/demo.webm) ｜ [参与记录](docs/participations.png) ｜ [一分钟复现](#一分钟演示)
+
+用 Next.js、TypeScript、FastAPI 和 PostgreSQL 实现。你可以筛选模拟评价，打开参与记录，再用两个标签页验证并发提交。
 
 ![评价审核队列](docs/queue.png)
-
-[演示录屏](docs/demo.webm) / [参与记录](docs/participations.png) / [并发冲突提示](docs/conflict.png)
 
 ## 启动
 
@@ -50,3 +50,7 @@ python3 scripts/check-conflict.py 1047
 ```bash
 REVIEW_DEMO_PORT=13869 docker compose -p review-desk-fresh up --build -d
 ```
+
+## 这条规则怎样做回归测试？
+
+[Codex PR Check 的对照报告](https://github.com/HuTao-King/codex-pr-check/blob/main/examples/result.md) 用独立的模拟代码复现了同一条规则。可以对照查看，为什么一次返回 200 的请求也可能代表测试失败。
